@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+TestResults/
+
+# Local database
+*.db
+*.db-shm
+*.db-wal
+
+# Local secrets
+.env
