@@ -1,0 +1,41 @@
+# Open in Visual Studio or VS Code (REST Client) and send the requests from top to bottom.
+@host = http://localhost:5080
+@token = paste-the-token-from-login-here
+
+### Register
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "email": "demo@example.com", "password": "Demo-pass-123" }
+
+### Login (copy the token from the response to the top of this file)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "demo@example.com", "password": "Demo-pass-123" }
+
+### Create a task
+POST {{host}}/api/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "title": "Revise dependency injection", "priority": "High", "dueDate": "2027-01-15" }
+
+### List tasks (filter, search and paging)
+GET {{host}}/api/tasks?status=Todo&search=revise&page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### Get one task
+GET {{host}}/api/tasks/1
+Authorization: Bearer {{token}}
+
+### Update a task
+PUT {{host}}/api/tasks/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "title": "Revise dependency injection", "status": "Done", "priority": "High" }
+
+### Delete a task
+DELETE {{host}}/api/tasks/1
+Authorization: Bearer {{token}}
